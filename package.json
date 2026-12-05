@@ -6,15 +6,18 @@
   "type": "module",
   "main": "server.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/*.test.js",
     "test:browser": "node test/browser.mjs"
   },
-  "repository": "github:liquidmonks/ChitChatSphere",
-  "author": "Liquid Monks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liquidmonks/ChitChatSphere.git"
+  },
+  "author": "Liquid Monks <dev@liquidmonks.com>",
   "license": "MIT",
   "dependencies": {
     "@graphql-yoga/render-graphiql": "^5.24.6",
@@ -24,5 +27,9 @@
   },
   "devDependencies": {
     "playwright": "^1.65.2"
+  },
+  "homepage": "https://liquidmonks.com",
+  "bugs": {
+    "url": "https://github.com/liquidmonks/ChitChatSphere/issues"
   }
 }
