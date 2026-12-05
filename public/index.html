@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#11151b">
+  <title>ChitChatSphere</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/socket.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="/" aria-label="ChitChatSphere home"><span class="mark" aria-hidden="true">···</span>ChitChat<span class="accent">Sphere</span></a>
+    <button id="theme" aria-label="Switch theme">Light theme</button>
+  </header>
+  <main class="layout">
+    <aside>
+      <h2>Rooms</h2>
+      <nav id="rooms" aria-label="Chat rooms"></nav>
+      <button id="create" class="create">+ New Private Room</button>
+      <div class="identity">
+        <div class="avatar" id="initial" aria-hidden="true">~</div>
+        <div><small>Your handle</small><strong id="who">Guest</strong></div>
+        <button id="edit" aria-label="Change your handle">Edit</button>
+      </div>
+    </aside>
+    <section class="channel" aria-labelledby="room-name">
+      <header class="room-header">
+        <div><div class="room-meta"><span id="privacy">Public room</span><span aria-hidden="true">·</span><span id="members">Connecting</span></div>
+        <h1 id="room-name">General</h1><p id="topic">The common room for everyday conversation.</p></div>
+        <button id="invite" disabled>Copy invite</button>
+      </header>
+      <div class="history" role="log" aria-label="Room conversation" aria-relevant="additions">
+        <div id="empty"><div class="bubble" aria-hidden="true">···</div><h2>No messages yet</h2><p>Start the conversation in this room.</p></div>
+        <ol id="messages" aria-label="Messages"></ol>
+      </div>
+      <div class="compose">
+        <div id="notice" role="status"></div>
+        <form id="composer">
+          <label for="draft" class="sr">Message</label>
+          <input id="draft" maxlength="2000" autocomplete="off" placeholder="Write a message…" disabled>
+          <button class="primary" id="send" disabled>Send <span aria-hidden="true">↑</span></button>
+        </form>
+        <div class="foot"><span id="connection" role="status">Connecting</span><span>Enter to send</span></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="details">
+      <h2 id="dialog-title">Join room</h2>
+      <label id="name-label">Room name<input id="name" maxlength="48" autocomplete="off"></label>
+      <label id="topic-label">Topic <small>(optional)</small><input id="new-topic" maxlength="160" autocomplete="off"></label>
+      <label>Your handle<input id="handle" required maxlength="32" autocomplete="nickname"></label>
+      <label id="pass-label"><span id="pass-title">Passcode</span><input id="pass" type="password" maxlength="128" autocomplete="off"></label>
+      <p id="pass-help"></p>
+      <div id="form-error" role="alert"></div>
+      <div class="actions"><button id="cancel" type="button">Cancel</button><button class="primary" id="confirm">Join room</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

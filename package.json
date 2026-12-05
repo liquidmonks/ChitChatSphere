@@ -1,33 +1,28 @@
 {
   "name": "chitchatsphere",
   "version": "1.0.0",
-  "description": "ChitChatSphere is a real-time web-based private chat application that's easy to use, highly reliable, and endlessly entertaining. Built with advanced GraphQL and Node.js technologies, our app ensures secure communications and a seamless user experience. It's perfect for those seeking high-quality, on-demand, personal and group conversations.",
+  "private": true,
+  "description": "Real-time private and group room chat powered by GraphQL Subscriptions, WebSockets, and Node.js.",
   "type": "module",
-  "main": "index.js",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/liquidmonks/ChitChatSphere.git"
-  },
-  "keywords": [
-    "Real-time chat application",
-    "Private chat app",
-    "Web-based chat",
-    "GraphQL chat",
-    "Node.js chat app",
-    "React.js chat application",
-    "Secure web chat"
-  ],
+  "repository": "github:liquidmonks/ChitChatSphere",
   "author": "Liquid Monks",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/liquidmonks/ChitChatSphere/issues"
-  },
-  "homepage": "https://github.com/liquidmonks/ChitChatSphere#readme",
   "dependencies": {
-    "apollo-server": "^3.12.0",
-    "graphql": "^16.6.0"
+    "@graphql-yoga/render-graphiql": "^5.24.6",
+    "graphql": "^16.15.0",
+    "graphql-ws": "^6.4.3",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }

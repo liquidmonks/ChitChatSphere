@@ -131,3 +131,6 @@ dist
 
 # MacOS system files
 .DS_Store
+
+# Local chat snapshots (CHITCHAT_DATA_FILE)
+/data/
